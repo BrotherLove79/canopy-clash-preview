@@ -1,0 +1,17 @@
+*{box-sizing:border-box}
+body{margin:0;background:#071a12;color:#f4ecd6;font:16px/1.35 system-ui,-apple-system,"Segoe UI",sans-serif}
+main{min-height:100dvh;display:flex;flex-direction:column;align-items:center;padding:12px 12px 112px}
+.flyer{display:block;margin:auto}
+.flyer img{display:block;width:auto;height:auto;max-width:100%;max-height:calc(100dvh - 124px);border-radius:10px;box-shadow:0 12px 40px #0009}
+.player{position:fixed;inset:auto 0 0;display:flex;align-items:center;justify-content:center;gap:14px;padding:14px 16px calc(14px + env(safe-area-inset-bottom));background:#0d241af5;border-top:2px solid #e2b24a}
+#play{flex:none;width:60px;height:60px;border:0;border-radius:50%;background:#f0c45c;color:#071a12;cursor:pointer;display:grid;place-items:center}
+#play svg{width:32px;height:32px;fill:currentColor}
+.on #play{animation:p 2s ease-in-out infinite}
+@keyframes p{50%{box-shadow:0 0 0 9px #f0c45c33}}
+.now{flex:0 1 420px;min-width:0}
+.now b,.now span{display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.now span{color:#cfd8cb;font-size:15px}
+.go{flex:none;padding:13px 16px;border:2px solid #f0c45c;border-radius:10px;color:#f0c45c;font-weight:700;text-decoration:none}
+a:focus-visible,button:focus-visible{outline:3px solid #fff;outline-offset:3px}
+@media(max-width:480px){.player{gap:10px;padding-inline:10px}.now b{font-size:14px;white-space:normal;line-height:1.2}.now span{font-size:13px}.go{padding:11px 10px;font-size:14px}#play{width:54px;height:54px}}
+@media(prefers-reduced-motion:reduce){.on #play{animation:none}}
